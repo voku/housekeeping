@@ -823,7 +823,7 @@ final readonly class ProviderCapacityInspector
         if ($leftHasRatio !== $rightHasRatio) {
             return $rightHasRatio <=> $leftHasRatio;
         }
-        if ($left->externalRemainingRatio !== null && $right->externalRemainingRatio !== null && $left->externalRemainingRatio !== $right->externalRemainingRatio) {
+        if ($left->externalRemainingRatio !== null && $left->externalRemainingRatio !== $right->externalRemainingRatio) {
             return $right->externalRemainingRatio <=> $left->externalRemainingRatio;
         }
 

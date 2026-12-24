@@ -60,7 +60,7 @@ final readonly class ProviderOutputNormalizer
             $summaries = [$stdout];
         }
 
-        if ($summary === null && $summaries === [] && $patches === [] && $metadata === []) {
+        if ($summary === null && $patches === [] && $metadata === []) {
             return null;
         }
 
