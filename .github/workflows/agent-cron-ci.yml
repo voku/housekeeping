@@ -24,6 +24,21 @@ jobs:
       - run: composer analyse
       - run: composer test
 
+  newest-dependencies:
+    # The lock file is resolved for PHP 8.3. Symfony 8 and PHPUnit 13 need PHP 8.4.1 or newer.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - name: Clear Composer auth
+        run: rm -f "$HOME/.composer/auth.json" "$HOME/.config/composer/auth.json"
+      - run: composer update --no-interaction --prefer-dist --no-progress
+      - run: composer analyse
+      - run: composer test
+
   provider-cli-smoke:
     runs-on: ubuntu-latest
     steps:
